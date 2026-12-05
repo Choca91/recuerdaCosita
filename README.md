@@ -7,7 +7,7 @@ App web para hacer el check list de las compras de mercadería del mes, con colo
 - Agregar productos con cantidad, marcarlos como comprados y eliminarlos.
 - Barra de avance por categoría y del mes completo.
 - Tickets de regaloneo: 1 por producto marcado, +3 al completar una categoría y +5 al completar toda la lista.
-- Premios personalizables que se canjean con tickets, con historial del mes.
+- Premios fijos que se canjean con tickets (La derecha 10, La izquierda 10, Espalda 20, Baile 30, Baile + disfraz 50), con historial del mes.
 - Botón "Empezar mes nuevo": desmarca todo y guarda los tickets que no se canjearon.
 - Deshacer al eliminar o canjear.
 
