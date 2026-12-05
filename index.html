@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" data-k>
+<meta name="viewport" content="width=device-width, initial-scale=1" data-k>
+<title data-k>Recuerda Cosita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-k>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" data-k>
+<style data-k>
+/* VOICE: tierno, juguetón y ordenado, como una libreta de la cocina
+   IDEA: lista de compras pegada al refri con un talonario de tickets de feria
+   PICTURE: el talonario de tickets de regaloneo junto a las tres listas
+   COLOUR and TYPE: pasteles rosa, menta, mantequilla y lavanda; Fredoka + Nunito
+   LAYOUT: cabecera con progreso y talonario, tres listas en columnas, premios abajo */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff4f7,#221b2a);--card:light-dark(#fff,#2e2638);--ink:light-dark(#3b2f45,#f6eefa);
+--soft:light-dark(#76668a,#c4b6d0);--line:light-dark(#f2dde5,#41364d);
+--rosa:light-dark(#ffc9da,#f2a7c1);--rosa-d:light-dark(#d9547f,#ffb6ce);
+--menta:light-dark(#cdf1de,#c2ead5);--menta-d:light-dark(#2b8a5e,#9be6c2);
+--mant:light-dark(#fde9b4,#f5e0a6);--mant-d:light-dark(#9a700d,#f7d98a);
+--lav:light-dark(#ddd8ff,#d0caff);--lav-d:light-dark(#5a4ec2,#c7c0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rosa-d);outline-offset:2px}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:inherit;background:var(--rosa-d);transition:width .4s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band top" data-k>
+<style>
+.top{background:var(--rosa);color:#3d1730;padding-bottom:clamp(40px,5vw,72px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.top h1{font-size:clamp(38px,6vw,56px);line-height:1.05}
+.sub{font-size:17px;max-width:46ch;margin:10px 0 18px}
+.month{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.month b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:500;background:#fff8;border-radius:99px;padding:6px 16px}
+.ghost{min-height:44px;border:2px solid #3d173055;background:transparent;border-radius:99px;padding:6px 16px;font-weight:700;color:#3d1730}
+.ghost:hover{background:#fff6}
+.hint{flex-basis:100%;margin:0;font-weight:700;color:#8a1f49}
+.top .prog{display:flex;gap:12px;align-items:center;font-weight:700}.top .bar{flex:1;background:#fff9}.top .bar i{background:#d9547f}
+.wallet{position:relative;padding:14px 10px 0}
+.tk{border-radius:20px;min-height:200px;-webkit-mask:radial-gradient(circle 16px at 0 58%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 58%,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 16px at 0 58%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 58%,#0000 97%,#000) right/51% 100% no-repeat}
+.tk.b1{position:absolute;inset:0 26px 30px 0;background:#cdf1de;transform:rotate(-6deg)}
+.tk.b2{position:absolute;inset:6px 6px 26px 22px;background:#fde9b4;transform:rotate(4deg)}
+.ticket{position:relative;background:#fff;color:#3d1730;padding:20px 28px 18px;box-shadow:0 14px 30px #9a2c5530;text-align:center}
+.ticket .tl{display:block;font-family:Fredoka,sans-serif;font-size:18px;border-bottom:2px dashed #e7a9be;padding-bottom:10px}
+.ticket b{display:block;font-family:Fredoka,sans-serif;font-size:clamp(64px,10vw,92px);line-height:1;margin:12px 0 4px;color:#d9547f}
+.ticket .tf{font-size:14px;color:#6d4a5e}
+.ticket.pop{animation:pop .6s}@keyframes pop{30%{transform:scale(1.08) rotate(-2deg)}60%{transform:scale(.97)}}
+.rules{font-size:14px;margin:18px 0 0;text-align:center;color:#5c2a45}
+@media(max-width:760px){.top .wrap{grid-template-columns:1fr}.wallet{max-width:380px;width:100%;margin:0 auto}}
+</style>
+<div class="wrap">
+ <div>
+  <h1>Recuerda Cosita</h1>
+  <p class="sub">Tu lista de mercadería del mes. Ve marcando lo que compras y junta tickets de regaloneo para canjearlos por premios.</p>
+  <div class="month"><b id="mes"></b><button class="ghost" id="nuevoMes" type="button">Empezar mes nuevo</button><p class="hint" id="hint" hidden></p></div>
+  <div class="prog"><div class="bar"><i id="barTot"></i></div><span id="txtTot"></span></div>
+ </div>
+ <div class="wallet" aria-live="polite">
+  <div class="tk b1"></div><div class="tk b2"></div>
+  <div class="tk ticket" id="ticket"><span class="tl">Tickets de regaloneo</span><b id="nTk">0</b><span class="tf" id="tkDet"></span></div>
+  <p class="rules">1 ticket por producto marcado · +3 al completar una categoría · +5 al completar toda la lista</p>
+ </div>
+</div>
+</header>
+
+<main class="band" data-k>
+<style>
+.lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.sample{margin:0 0 16px;font-size:14px;color:var(--soft)}
+.cat{background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 6px 20px #8a4b6a14;border:1px solid var(--line)}
+.cat>header{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--c);color:#2f2638}
+.cat>header svg{width:40px;height:40px;flex:none}
+.cat h2{font-size:21px;flex:1}
+.cnt{font-weight:700;font-size:15px;white-space:nowrap;background:#fff9;border-radius:99px;padding:2px 10px}
+.cat .bar{height:8px;border-radius:0;background:var(--line)}.cat .bar i{border-radius:0;background:var(--cd)}
+.add{display:flex;gap:8px;padding:14px 16px 6px}
+.add input{min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:transparent;flex:1}
+.add input.q{flex:0 0 76px}
+.add input:focus{border-color:var(--cd);outline:none}
+.add button{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:var(--c);color:#2f2638;font-size:24px;font-weight:700}
+.cat ul{list-style:none;margin:0;padding:6px 8px 12px}
+.it{display:flex;align-items:center;gap:10px;padding:4px 8px;border-radius:14px}
+.it:hover{background:color-mix(in srgb,var(--c) 25%,transparent)}
+.chk{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.chk span{width:26px;height:26px;border-radius:9px;border:2.5px solid var(--cd);display:grid;place-items:center;transition:background .2s}
+.chk svg{width:16px;height:16px;opacity:0}
+.it.done .chk span{background:var(--cd)}.it.done .chk svg{opacity:1}
+.nm{flex:1;overflow-wrap:anywhere}.it.done .nm{text-decoration:line-through;color:var(--soft)}
+.qt{font-size:14px;color:var(--soft);white-space:nowrap}
+.del{flex:none;width:36px;height:36px;border:0;background:none;border-radius:10px;color:var(--soft);font-size:20px;opacity:.55}
+.del:hover,.del:focus-visible{opacity:1;background:var(--line)}
+.empty{margin:4px 18px 18px;color:var(--soft);font-size:15px}
+.c-frutas{--c:var(--menta);--cd:var(--menta-d)}.c-abarrotes{--c:var(--mant);--cd:var(--mant-d)}.c-carnes{--c:var(--lav);--cd:var(--lav-d)}
+@media(max-width:980px){.lists{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.lists{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+ <p class="sample" id="sample">Los productos iniciales son una lista de ejemplo: márcalos, bórralos o agrega los tuyos.</p>
+ <div class="lists" id="lists"></div>
+</div>
+</main>
+
+<section class="band premios" data-k>
+<style>
+.premios{background:color-mix(in srgb,var(--lav) 45%,var(--bg))}
+.premios h2{font-size:clamp(28px,4vw,38px)}
+.premios .lead{color:var(--soft);margin:8px 0 22px;max-width:60ch}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.pr{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
+.pr h3{font-size:18px;overflow-wrap:anywhere}
+.pr .cost{font-weight:700;color:var(--rosa-d)}
+.pr .row{display:flex;gap:8px;margin-top:auto}
+.btn{min-height:44px;border:0;border-radius:14px;padding:8px 16px;font-weight:700;background:var(--rosa);color:#3d1730}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.pr .del{opacity:.6}
+.addP{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.addP input{min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card);flex:1 1 220px}
+.addP input.n{flex:0 1 110px}
+.hist{margin-top:28px}.hist h3{font-size:20px;margin-bottom:8px}
+.hist ul{list-style:none;padding:0;margin:0}.hist li{padding:6px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;justify-content:space-between}
+.hist li span:last-child{color:var(--soft);white-space:nowrap}
+</style>
+<div class="wrap">
+ <h2>Canjea tus tickets de regaloneo</h2>
+ <p class="lead">Cuando juntes suficientes tickets, date un gusto. Puedes crear tus propios premios y elegir cuántos tickets cuestan.</p>
+ <div class="pgrid" id="premios"></div>
+ <form class="addP" id="addP"><input id="pNom" placeholder="Nuevo premio, por ejemplo: un café rico" required maxlength="60"><input id="pCost" class="n" type="number" min="1" max="999" placeholder="Tickets" required><button class="btn">Agregar premio</button></form>
+ <div class="hist"><h3>Canjes de este mes</h3><ul id="canjes"></ul></div>
+</div>
+</section>
+
+<footer class="band foot" data-k>
+<style>
+.foot{padding-block:20px 36px;text-align:center;color:var(--soft);font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3b2f45;color:#fff;border-radius:16px;padding:8px 8px 8px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px #0004;max-width:calc(100% - 32px);z-index:9}
+.toast button{min-height:40px;border:0;border-radius:12px;background:var(--rosa);color:#3d1730;font-weight:700;padding:6px 14px}
+.dlg{position:fixed;inset:0;background:#2b1f3080;display:grid;place-items:center;padding:16px;z-index:10}
+.dlg>div{background:var(--card);color:var(--ink);border-radius:24px;padding:24px;max-width:420px;text-align:left}
+.dlg h3{font-size:22px;margin-bottom:8px}.dlg .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.dlg .sec{background:var(--line);color:var(--ink)}
+</style>
+<span id="estado">Se guarda automáticamente.</span>
+<div class="toast" id="toast" hidden><span id="toastTxt"></span><button id="undo" type="button">Deshacer</button></div>
+<div class="dlg" id="dlg" hidden><div role="dialog" aria-modal="true" aria-labelledby="dlgT"><h3 id="dlgT">¿Empezar un mes nuevo?</h3><p>Todos los productos quedan en la lista pero se desmarcan. Los tickets que no hayas canjeado se guardan para el próximo mes.</p><div class="row"><button class="btn sec" id="dlgNo" type="button">Cancelar</button><button class="btn" id="dlgSi" type="button">Sí, empezar</button></div></div></div>
+</footer>
+
+<script type="application/json" id="state" data-k>{"month":"2026-12","sample":true,"bank":0,"spent":0,"t":0,
+"items":[
+{"id":"a1","cat":"frutas","name":"Manzanas","qty":"2 kg","done":false},
+{"id":"a2","cat":"frutas","name":"Plátanos","qty":"1 kg","done":false},
+{"id":"a3","cat":"frutas","name":"Tomates","qty":"1 kg","done":false},
+{"id":"a4","cat":"frutas","name":"Lechuga","qty":"2","done":false},
+{"id":"a5","cat":"frutas","name":"Papas","qty":"3 kg","done":false},
+{"id":"a6","cat":"frutas","name":"Cebollas","qty":"1 kg","done":false},
+{"id":"b1","cat":"abarrotes","name":"Arroz","qty":"2 kg","done":false},
+{"id":"b2","cat":"abarrotes","name":"Fideos","qty":"4","done":false},
+{"id":"b3","cat":"abarrotes","name":"Aceite","qty":"1 L","done":false},
+{"id":"b4","cat":"abarrotes","name":"Azúcar","qty":"1 kg","done":false},
+{"id":"b5","cat":"abarrotes","name":"Té","qty":"1 caja","done":false},
+{"id":"b6","cat":"abarrotes","name":"Porotos","qty":"1 kg","done":false},
+{"id":"c1","cat":"carnes","name":"Pollo","qty":"2 kg","done":false},
+{"id":"c2","cat":"carnes","name":"Carne molida","qty":"1 kg","done":false},
+{"id":"c3","cat":"carnes","name":"Pescado","qty":"1 kg","done":false},
+{"id":"c4","cat":"carnes","name":"Verduras congeladas","qty":"2","done":false}],
+"rewards":[{"id":"r1","name":"Un chocolate","cost":5},{"id":"r2","name":"Un helado","cost":8},{"id":"r3","name":"Tarde de película","cost":12},{"id":"r4","name":"Pedir comida a domicilio","cost":20},{"id":"r5","name":"Un día sin cocinar","cost":25}],
+"log":[]}</script>
+
+<script data-k>
+{
+const $ = s => document.querySelector(s);
+const snap = (() => { const r = document.documentElement.cloneNode(true);
+  for (const p of [r.querySelector('head'), r.querySelector('body')]) if (p) for (const c of [...p.children]) if (!c.hasAttribute('data-k')) c.remove();
+  for (const a of [...r.attributes]) if (a.name !== 'lang') r.removeAttribute(a.name);
+  return r; })();
+let S = JSON.parse($('#state').textContent);
+const LK = 'recuerda-cosita-v1';
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 9);
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const now = new Date();
+const ymHoy = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+const ymTxt = ym => { const [y, m] = ym.split('-'); return MESES[+m - 1] + ' ' + y; };
+const CK = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CATS = [
+ {k:'frutas', n:'Frutas y verduras', ic:'<svg viewBox="0 0 40 40"><circle cx="20" cy="23" r="13" fill="#ff9fb4"/><circle cx="15" cy="19" r="3.5" fill="#fff" opacity=".6"/><path d="M20 10c0-4 2-6 5-7" stroke="#6b4a2e" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M21 9c4-4 9-3 10-1-3 3-7 3-10 1z" fill="#55b884"/></svg>'},
+ {k:'abarrotes', n:'Abarrotes', ic:'<svg viewBox="0 0 40 40"><rect x="9" y="12" width="22" height="24" rx="6" fill="#f2c45a"/><rect x="11" y="5" width="18" height="8" rx="3" fill="#e08aa4"/><rect x="13" y="20" width="14" height="9" rx="3" fill="#fff" opacity=".75"/></svg>'},
+ {k:'carnes', n:'Carnes y congelados', ic:'<svg viewBox="0 0 40 40"><path d="M10 25c-3-8 4-17 12-15 7 2 9 10 5 15-4 4-14 6-17 0z" fill="#f59a9a"/><circle cx="19" cy="20" r="3" fill="#fff" opacity=".7"/><g stroke="#7d74d9" stroke-width="2.2" stroke-linecap="round"><path d="M31 25v12M25.8 28l10.4 6M25.8 34l10.4-6"/></g></svg>'}
+];
+let art = null, timer = 0, undoState = null, toastT = 0, lastAvail = null;
+
+function calc() {
+  let done = 0, bonus = 0, all = S.items.length > 0; const per = {};
+  for (const c of CATS) { const its = S.items.filter(i => i.cat === c.k), d = its.filter(i => i.done).length;
+    per[c.k] = {t: its.length, d}; done += d; if (its.length && d === its.length) bonus += 3; if (d < its.length) all = false; }
+  if (all) bonus += 5;
+  const earned = done + bonus;
+  return {per, done, bonus, earned, avail: Math.max(0, S.bank + earned - S.spent)};
+}
+
+function render() {
+  const k = calc();
+  $('#mes').textContent = ymTxt(S.month);
+  const h = $('#hint'); h.hidden = S.month === ymHoy; h.textContent = 'Ya comenzó ' + ymTxt(ymHoy) + ': empieza tu mes nuevo cuando quieras.';
+  const tot = S.items.length, pct = tot ? Math.round(k.done / tot * 100) : 0;
+  $('#barTot').style.width = pct + '%';
+  $('#txtTot').textContent = k.done + ' de ' + tot + ' comprados';
+  $('#nTk').textContent = k.avail;
+  const det = [];
+  if (S.bank) det.push(S.bank + ' del mes anterior');
+  if (k.bonus) det.push(k.bonus + ' de bonus');
+  if (S.spent) det.push(S.spent + ' canjeados');
+  $('#tkDet').textContent = det.length ? det.join(' · ') : 'Marca productos para ganar tickets';
+  if (lastAvail !== null && k.avail > lastAvail) { const t = $('#ticket'); t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); }
+  lastAvail = k.avail;
+  $('#sample').hidden = !S.sample;
+
+  $('#lists').innerHTML = CATS.map(c => { const p = k.per[c.k], its = S.items.filter(i => i.cat === c.k);
+    return `<section class="cat c-${c.k}"><header>${c.ic}<h2>${c.n}</h2><span class="cnt">${p.d}/${p.t}</span></header>
+    <div class="bar"><i style="width:${p.t ? p.d / p.t * 100 : 0}%"></i></div>
+    <form class="add" data-cat="${c.k}"><input id="in-${c.k}" name="n" placeholder="Agregar producto" aria-label="Producto para ${c.n}" maxlength="50" required autocomplete="off"><input class="q" name="q" placeholder="Cant." aria-label="Cantidad" maxlength="12" autocomplete="off"><button aria-label="Agregar a ${c.n}">+</button></form>
+    ${its.length ? `<ul>${its.map(i => `<li class="it${i.done ? ' done' : ''}"><button class="chk" type="button" role="checkbox" aria-checked="${i.done}" data-id="${esc(i.id)}" aria-label="${esc(i.name)}"><span>${CK}</span></button><span class="nm">${esc(i.name)}</span>${i.qty ? `<span class="qt">${esc(i.qty)}</span>` : ''}<button class="del" type="button" data-del="${esc(i.id)}" aria-label="Eliminar ${esc(i.name)}">×</button></li>`).join('')}</ul>` : '<p class="empty">Aún no hay productos aquí. Agrega el primero arriba.</p>'}
+    </section>`; }).join('');
+
+  $('#premios').innerHTML = S.rewards.map(r => `<div class="pr"><h3>${esc(r.name)}</h3><span class="cost">${r.cost} ticket${r.cost == 1 ? '' : 's'}</span>
+    <div class="row"><button class="btn" type="button" data-canje="${esc(r.id)}" ${k.avail < r.cost ? 'disabled' : ''}>${k.avail < r.cost ? 'Te faltan ' + (r.cost - k.avail) : 'Canjear'}</button><button class="del" type="button" data-delp="${esc(r.id)}" aria-label="Eliminar premio ${esc(r.name)}">×</button></div></div>`).join('') || '<p class="empty">No hay premios todavía. Crea uno abajo.</p>';
+  $('#canjes').innerHTML = S.log.length ? S.log.map(l => `<li><span>${esc(l.name)} · ${l.cost} tickets</span><span>${esc(l.date)}</span></li>`).join('') : '<li><span>Todavía no canjeas premios este mes.</span><span></span></li>';
+}
+
+function lsSet() { try { localStorage.setItem(LK, JSON.stringify(S)); } catch (e) {} }
+function lsGet() { try { return JSON.parse(localStorage.getItem(LK)); } catch (e) { return null; } }
+function buildDoc() { const r = snap.cloneNode(true); r.querySelector('#state').textContent = JSON.stringify(S).replace(/</g, '\\u003c'); return '<!DOCTYPE html>\n' + r.outerHTML; }
+
+function change(msg) {
+  S.t = Date.now(); render(); lsSet();
+  if (msg) toast(msg);
+  if (!art) return;
+  $('#estado').textContent = 'Guardando…';
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    try { sessionStorage.setItem(LK + '-y', String(scrollY)); } catch (e) {}
+    art.publish(buildDoc()).then(() => { $('#estado').textContent = 'Guardado.'; }).catch(e => {
+      const c = e && (e.code || e.message || '');
+      $('#estado').textContent = /not_granted|not_writer/.test(c) ? 'Solo lectura: tus cambios quedan en este navegador.' : 'No se pudo guardar en línea; quedó guardado en este navegador.';
+    });
+  }, 1500);
+}
+function snapUndo() { undoState = JSON.stringify(S); }
+function toast(t) { $('#toastTxt').textContent = t; $('#toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { $('#toast').hidden = true; }, 5000); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.id) { const i = S.items.find(x => x.id === b.dataset.id); if (i) { i.done = !i.done; change(); } }
+  else if (b.dataset.del) { const i = S.items.find(x => x.id === b.dataset.del); if (!i) return; snapUndo(); S.items = S.items.filter(x => x !== i); S.sample = false; change('Eliminaste ' + i.name); }
+  else if (b.dataset.canje) { const r = S.rewards.find(x => x.id === b.dataset.canje); if (!r || calc().avail < r.cost) return; snapUndo();
+    S.spent += r.cost; S.log.unshift({name: r.name, cost: r.cost, date: now.getDate() + ' de ' + MESES[now.getMonth()].toLowerCase()}); change('¡Canjeaste ' + r.name + '! A regalonearse.'); }
+  else if (b.dataset.delp) { const r = S.rewards.find(x => x.id === b.dataset.delp); if (!r) return; snapUndo(); S.rewards = S.rewards.filter(x => x !== r); change('Eliminaste el premio ' + r.name); }
+});
+document.addEventListener('submit', e => {
+  const f = e.target; e.preventDefault();
+  if (f.classList.contains('add')) { const n = f.n.value.trim(); if (!n) return; const cat = f.dataset.cat;
+    S.items.push({id: uid(), cat, name: n, qty: f.q.value.trim(), done: false}); S.sample = false; change(); const inp = $('#in-' + cat); if (inp) inp.focus(); }
+  else if (f.id === 'addP') { const n = $('#pNom').value.trim(), c = Math.max(1, Math.min(999, parseInt($('#pCost').value, 10) || 0)); if (!n || !c) return;
+    S.rewards.push({id: uid(), name: n, cost: c}); S.rewards.sort((a, b) => a.cost - b.cost); f.reset(); change(); }
+});
+$('#undo').addEventListener('click', () => { if (!undoState) return; S = JSON.parse(undoState); undoState = null; $('#toast').hidden = true; lastAvail = null; change(); });
+$('#nuevoMes').addEventListener('click', () => { $('#dlg').hidden = false; $('#dlgSi').focus(); });
+$('#dlgNo').addEventListener('click', () => { $('#dlg').hidden = true; });
+$('#dlg').addEventListener('keydown', e => { if (e.key === 'Escape') $('#dlg').hidden = true; });
+$('#dlgSi').addEventListener('click', () => { snapUndo(); const k = calc();
+  S.bank = k.avail; S.spent = 0; S.log = []; S.month = ymHoy; S.items.forEach(i => { i.done = false; });
+  $('#dlg').hidden = true; lastAvail = null; change('Mes nuevo listo: guardaste ' + k.avail + ' tickets.'); });
+
+render();
+try { const y = sessionStorage.getItem(LK + '-y'); if (y) { sessionStorage.removeItem(LK + '-y'); scrollTo(0, +y); } } catch (e) {}
+const ready = window.claude && claude.use ? claude.use('artifact') : Promise.resolve(null);
+ready.then(a => { art = a;
+  if (!art) { const l = lsGet(); if (l && l.items && (l.t || 0) > (S.t || 0)) { S = l; lastAvail = null; render(); }
+    $('#estado').textContent = 'Se guarda automáticamente en este navegador.'; }
+  else $('#estado').textContent = 'Se guarda automáticamente.';
+}).catch(() => {});
+}
+</script>
+</body>
+</html>
