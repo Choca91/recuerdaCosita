@@ -1,11 +1,11 @@
-// Pega aquí la configuración de tu app web de Firebase
-// (Consola de Firebase → Configuración del proyecto → Tus apps → SDK setup and configuration → Config).
+// Configuración de la app web de Firebase (proyecto recuerda-cosita).
 // Estos datos no son secretos: la seguridad la dan las reglas de firestore.rules.
 export const firebaseConfig = {
-  apiKey: "TU_API_KEY",
-  authDomain: "TU_PROYECTO.firebaseapp.com",
-  projectId: "TU_PROYECTO",
-  storageBucket: "TU_PROYECTO.appspot.com",
-  messagingSenderId: "TU_SENDER_ID",
-  appId: "TU_APP_ID"
+  apiKey: "AIzaSyAeBluX_C4yHHLJ_OBR-4hXyrZfxSR-MjI",
+  authDomain: "recuerda-cosita.firebaseapp.com",
+  projectId: "recuerda-cosita",
+  storageBucket: "recuerda-cosita.firebasestorage.app",
+  messagingSenderId: "883562520679",
+  appId: "1:883562520679:web:43d64fa2f7ce260467f4c2",
+  measurementId: "G-5WZKQZQMPL"
 };
